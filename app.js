@@ -182,11 +182,54 @@ $('development-filter').onclick=()=>{developmentOnly=!developmentOnly;favoritesO
 $('about').onclick=()=>{sound('confirm');$('about-dialog').showModal();};$('close-about').onclick=()=>$('about-dialog').close();
 $('resume').onclick=()=>{const g=games.find(g=>g.repo===recent?.repo);if(!g)return;filter='Tutti';favoritesOnly=false;developmentOnly=false;refreshList(g.repo);launch();};
 function updateRecent() { const g=games.find(g=>g.repo===recent?.repo); $('resume').hidden=!g;$('resume-title').textContent=g?.title||'';$('resume').title='Riapre il gioco. Ripristina la partita dal menu del gioco, se disponibile.'; $('last-played').textContent=g ? 'ULTIMO AVVIO · '+g.title.toUpperCase() : games.length+' GIOCHI · PRONTI A PARTIRE'; }
+const explorationKey = repo => 'b3pz:explored:' + repo;
+const explored = new Set(games.filter(g => readLocal(explorationKey(g.repo), false)).map(g => g.repo));
+function renderChallenges() {
+  let complete = 0;
+  const groups = [...new Set(games.map(g => g.category))];
+  const rows = groups.map(category => {
+    const titles = games.filter(g => g.category === category);
+    const count = titles.filter(g => explored.has(g.repo)).length;
+    if (count === titles.length) complete++;
+    const row = document.createElement('li');
+    row.textContent = category + ' · ' + count + '/' + titles.length;
+    return row;
+  });
+  $('challenge-total').textContent = complete + '/' + groups.length;
+  $('challenge-list').replaceChildren(...rows);
+}
+renderChallenges();
+window.addEventListener('storage', event => {
+  if (event.key !== null && !event.key.startsWith('b3pz:explored:')) return;
+  explored.clear();
+  games.filter(g => readLocal(explorationKey(g.repo), false)).forEach(g => explored.add(g.repo));
+  renderChallenges();
+});
+const observedDocuments = new WeakSet();
+function trackExploration(frame, game) {
+  const doc = frame.contentDocument;
+  if (!doc || !doc.URL.startsWith(gameUrl(game)) || explored.has(game.repo) || observedDocuments.has(doc)) return;
+  observedDocuments.add(doc);
+  function record(event) {
+    if (!event.isTrusted || playing !== game) return;
+    explored.add(game.repo);
+    writeLocal(explorationKey(game.repo), true);
+    renderChallenges();
+    doc.removeEventListener('pointerdown', record, true);
+    doc.removeEventListener('keydown', record, true);
+  }
+  doc.addEventListener('pointerdown', record, true);
+  doc.addEventListener('keydown', record, true);
+}
 function launch() {
   const g=selectedGame(); if (!g || playing || bootVisible) return;
   activeDialog()?.close(); playing=g; syncMusic(); sound('confirm'); recent={repo:g.repo,date:new Date().toISOString()};writeLocal('b3pz:lastPlayed',recent);updateRecent();
   $('playing-title').textContent=g.title; $('player-external').href=gameUrl(g);
-  const frame=document.createElement('iframe');frame.title=g.title;frame.allow='autoplay; fullscreen; gamepad';frame.setAttribute('allowfullscreen','');frame.src=gameUrl(g);$('frame-wrap').replaceChildren(frame);
+  const frame=document.createElement('iframe');frame.title=g.title;frame.allow='autoplay; fullscreen; gamepad';frame.setAttribute('allowfullscreen','');const watch = setInterval(() => {
+    if (!frame.isConnected || explored.has(g.repo)) clearInterval(watch);
+    else trackExploration(frame, g);
+  }, 200);
+  frame.addEventListener('load', () => trackExploration(frame, g));frame.src=gameUrl(g);$('frame-wrap').replaceChildren(frame);
   $('collection').hidden=true;$('player').hidden=false;document.body.style.overflow='hidden';history.pushState({player:true},'', '#play/'+g.repo);frame.focus();
 }
 function closeGame() {
