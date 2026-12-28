@@ -10,7 +10,8 @@ const games = [
 {repo:'SOCCERSIM9000',title:'SerieA 9000 SIM',cover:'SERIEA\n9000 SIM',category:'Sport',genre:'Simulazione calcistica tattica',image:'sim.webp',accent:'#44634b',sub:'La tua squadra. La tua stagione.',description:'Scegli la formazione, imposta la tattica e segui le partite simulate. Campionati, coppe e squadre del calcio anni Novanta e Duemila.',tags:['Calcio','Strategia','Simulazione']},
 {repo:'soccer-arcade-2000',title:'Soccer Arcade 2000',cover:'SOCCER\nARCADE 2000',category:'Sport',genre:'Calcio arcade',image:'arcade.webp',accent:'#3a6172',sub:'Scendi in campo.',description:'Passaggi, dribbling, contrasti e tiri spettacolari. Controlla direttamente la squadra in un gioco di calcio ispirato ai cabinati anni Novanta.',tags:['Calcio','Arcade','Controllo diretto']},
 {repo:'it-nightmare',title:'IT SHIFT · 2D',cover:'IT SHIFT\n2D',category:'Simulazione',genre:'Simulazione lavorativa · Minigiochi',image:'it2d.webp',accent:'#526349',sub:'A day in IT support',description:'Una giornata nel supporto informatico: ticket, riparazioni, colleghi e imprevisti. Gestisci priorità e stress e porta a termine il turno.',tags:['Vita in ufficio','Puzzle tecnici','Gestione del tempo']},
-{repo:'Itshit',title:'IT SHIFT · 3D',cover:'IT SHIFT\n3D',category:'Avventura e mistero',genre:'Avventura narrativa horror',image:'it3d.webp',accent:'#626b42',sub:'Il turno non è come sembra.',description:'Una settimana in ufficio, un’atmosfera sempre più inquietante. Esplora lo studio e segui una storia horror con estetica ispirata alla prima PlayStation.',tags:['Horror','Estetica PSX','Finali multipli']}
+{repo:'Itshit',title:'IT SHIFT · 3D',cover:'IT SHIFT\n3D',category:'Avventura e mistero',genre:'Avventura narrativa horror',image:'it3d.webp',accent:'#626b42',sub:'Il turno non è come sembra.',description:'Una settimana in ufficio, un’atmosfera sempre più inquietante. Esplora lo studio e segui una storia horror con estetica ispirata alla prima PlayStation.',tags:['Horror','Estetica PSX','Finali multipli']},
+{repo:'firenze-sotterranea',title:'La Sesta Stanza',cover:'LA SESTA\nSTANZA',category:'Avventura e mistero',genre:'Avventura investigativa 3D · Enigmi',image:'sesta.webp',accent:'#8a6a2c',sub:'Un mistero a Firenze.',description:'Tre persone scomparse, un incendio del 2006 e una stanza che nessuna pianta riporta. Indaga per le vie di Firenze, scendi nei sotterranei e risolvi enigmi fino a scoprire che cosa sapeva tua madre.',tags:['Indagine','Enigmi','Firenze esplorabile']}
 ];
 const assetsByRepo = {
  'PARTITION_99':{key:'partition',logoCrop:{image:'logos/partition-source.webp',x:75,y:145,w:880,h:115,fullW:1024}},
@@ -24,11 +25,12 @@ const assetsByRepo = {
  'SOCCERSIM9000':{key:'sim',logo:'sim'},
  'soccer-arcade-2000':{key:'arcade',logo:'arcade'},
  'it-nightmare':{key:'it2d',logoCrop:{image:'it2d.webp',x:240,y:22,w:650,h:300,fullW:1200}},
- 'Itshit':{key:'it3d',logoCrop:{image:'it3d.webp',x:72,y:120,w:410,h:75,fullW:1200},edition:'3D'}
+ 'Itshit':{key:'it3d',logoCrop:{image:'it3d.webp',x:72,y:120,w:410,h:75,fullW:1200},edition:'3D'},
+ 'firenze-sotterranea':{key:'sesta',logo:'sesta'}
 };
 games.forEach(g=>{Object.assign(g,assetsByRepo[g.repo]);g.coverImage='covers/'+g.key+'.webp';g.screens=[];});
 
-const shotLabels = {"partition": ["Desktop NOVA 2000", "Connessione con il modem"], "orfeo": ["Menu principale", "Esplorazione e dialoghi"], "ranger": ["Menu principale"], "primal": ["Schermata del titolo", "Scelta del Sentinel", "Combattimento"], "primal2": ["Schermata del titolo", "Scelta del Sentinel", "Primo capitolo"], "warriors": ["Schermata del titolo", "Rissa a Riverside Park", "Le bande: l'entrata dei Furies", "Il bagno di Union Square", "La mappa del viaggio"], "fuoritempo": ["Schermata del titolo", "La band in viaggio", "Un sentiero tra i paesi", "Il telefono e la piazza di Bellavista", "Nel vagone della metro"], "stivale": ["Menu principale", "Scelta dell’eroe", "Briefing della missione"], "sim": ["Schermata iniziale", "Modalità di gioco", "Scelta delle squadre"], "moments": ["Schermata iniziale", "Stagione e classifica", "Partita in 3D"], "arcade": ["Schermata del titolo", "Modalità di gioco"], "it2d": ["Menu principale", "Inizio del turno"], "it3d": ["Menu principale", "Esplorazione dello studio"]};
+const shotLabels = {"sesta": ["Piazza della Stazione", "Il Duomo", "Gli inventari", "La sala degli specchi", "La sala del giudizio"], "partition": ["Desktop NOVA 2000", "Connessione con il modem"], "orfeo": ["Menu principale", "Esplorazione e dialoghi"], "ranger": ["Menu principale"], "primal": ["Schermata del titolo", "Scelta del Sentinel", "Combattimento"], "primal2": ["Schermata del titolo", "Scelta del Sentinel", "Primo capitolo"], "warriors": ["Schermata del titolo", "Rissa a Riverside Park", "Le bande: l'entrata dei Furies", "Il bagno di Union Square", "La mappa del viaggio"], "fuoritempo": ["Schermata del titolo", "La band in viaggio", "Un sentiero tra i paesi", "Il telefono e la piazza di Bellavista", "Nel vagone della metro"], "stivale": ["Menu principale", "Scelta dell’eroe", "Briefing della missione"], "sim": ["Schermata iniziale", "Modalità di gioco", "Scelta delle squadre"], "moments": ["Schermata iniziale", "Stagione e classifica", "Partita in 3D"], "arcade": ["Schermata del titolo", "Modalità di gioco"], "it2d": ["Menu principale", "Inizio del turno"], "it3d": ["Menu principale", "Esplorazione dello studio"]};
 games.forEach(g=>{g.screenLabels=shotLabels[g.key];g.screens=g.screenLabels.map((_,i)=>"assets/screenshots/"+g.key+"-"+(g.key==="arcade"?i+2:i+1)+".webp");});
 games.forEach(g=>{g.video=g.video||null;});
 
@@ -45,6 +47,7 @@ const gameGuides = {
  sim:'Scegli modalità e squadre con il mouse, imposta formazione e tattiche, poi segui la simulazione.',
  arcade:'Controlla direttamente la squadra: movimento, passaggio, tiro e contrasto. Consulta i comandi nella schermata del gioco.',
  it2d:'Gestisci ticket e imprevisti durante il turno. Usa le indicazioni a schermo per interagire e completare i minigiochi.',
+ sesta:'WASD per camminare, frecce o trascinamento per guardare, Spazio per agire; da telefono usa i pulsanti sullo schermo. Serve un browser con WebGL.',
  it3d:'Esplora lo studio e interagisci con gli elementi dell’ambiente. Segui le istruzioni del gioco per i comandi.'
 };
 games.forEach(g=>{g.controls=gameGuides[g.key];g.development=true;g.status=g.key==='ranger'?'Revisione in programma · Bug da correggere':'Progetto indipendente in evoluzione';g.backdrop=g.screens[g.screens.length-1];});
