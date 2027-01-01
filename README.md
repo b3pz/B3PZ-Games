@@ -1,6 +1,6 @@
 # B3PZ World
 
-Console web e raccolta di 13 giochi indipendenti di B3PZ.
+Console web e raccolta di 12 giochi indipendenti di B3PZ.
 
 **Sito:** https://b3pz.github.io/B3PZ-Games/
 
@@ -13,7 +13,7 @@ Console web e raccolta di 13 giochi indipendenti di B3PZ.
 - Suoni sintetizzati del menu disattivati inizialmente, impostazioni CRT e animazioni ridotte.
 - Navigazione con tastiera e touch; navigazione della raccolta con controller compatibile.
 
-SerieA 9000 Moments e Mimmo Express sono esclusi dalla raccolta. Le repository dei giochi rimangono indipendenti.
+SerieA 9000 Moments, Mimmo Express e i progetti fan-made sono esclusi dalla raccolta. Le repository dei giochi rimangono indipendenti.
 
 ## File
 - index.html: console, intro, finestre e player.
