@@ -18,7 +18,6 @@ const assetsByRepo = {
  'Ranger_Zero':{key:'ranger',logo:'ranger'},
  'Primal_Sentinel':{key:'primal',logo:'primal'},
  'Primal_sentinel_II':{key:'primal2',logo:'primal2'},
- 'The_Warriors':{key:'warriors',logo:'warriors'},
  'Stivale':{key:'stivale',logo:'stivale'},
  'una-estate-in-tour':{key:'fuoritempo',logo:'fuoritempo'},
  'SOCCERSIM9000':{key:'sim',logo:'sim'},
@@ -29,7 +28,7 @@ const assetsByRepo = {
 };
 games.forEach(g=>{Object.assign(g,assetsByRepo[g.repo]);g.coverImage='covers/'+g.key+'.webp';g.screens=[];});
 
-const shotLabels = {"sesta": ["Piazza della Stazione", "Il Duomo", "Gli inventari", "La sala degli specchi", "La sala del giudizio"], "partition": ["Desktop NOVA 2000", "Connessione con il modem"], "orfeo": ["Menu principale", "Esplorazione e dialoghi"], "ranger": ["Menu principale"], "primal": ["Schermata del titolo", "Scelta del Sentinel", "Combattimento"], "primal2": ["Schermata del titolo", "Scelta del Sentinel", "Primo capitolo"], "warriors": ["Schermata del titolo", "Rissa a Riverside Park", "Le bande: l'entrata dei Furies", "Il bagno di Union Square", "La mappa del viaggio"], "fuoritempo": ["Schermata del titolo", "La band in viaggio", "Un sentiero tra i paesi", "Il telefono e la piazza di Bellavista", "Nel vagone della metro"], "stivale": ["Menu principale", "Scelta dell’eroe", "Briefing della missione"], "sim": ["Schermata iniziale", "Modalità di gioco", "Scelta delle squadre"], "moments": ["Schermata iniziale", "Stagione e classifica", "Partita in 3D"], "arcade": ["Schermata del titolo", "Modalità di gioco"], "it2d": ["Menu principale", "Inizio del turno"], "it3d": ["Menu principale", "Esplorazione dello studio"]};
+const shotLabels = {"sesta": ["Piazza della Stazione", "Il Duomo", "Gli inventari", "La sala degli specchi", "La sala del giudizio"], "partition": ["Desktop NOVA 2000", "Connessione con il modem"], "orfeo": ["Menu principale", "Esplorazione e dialoghi"], "ranger": ["Menu principale"], "primal": ["Schermata del titolo", "Scelta del Sentinel", "Combattimento"], "primal2": ["Schermata del titolo", "Scelta del Sentinel", "Primo capitolo"], "fuoritempo": ["Schermata del titolo", "La band in viaggio", "Un sentiero tra i paesi", "Il telefono e la piazza di Bellavista", "Nel vagone della metro"], "stivale": ["Menu principale", "Scelta dell’eroe", "Briefing della missione"], "sim": ["Schermata iniziale", "Modalità di gioco", "Scelta delle squadre"], "moments": ["Schermata iniziale", "Stagione e classifica", "Partita in 3D"], "arcade": ["Schermata del titolo", "Modalità di gioco"], "it2d": ["Menu principale", "Inizio del turno"], "it3d": ["Menu principale", "Esplorazione dello studio"]};
 games.forEach(g=>{g.screenLabels=shotLabels[g.key];g.screens=g.screenLabels.map((_,i)=>"assets/screenshots/"+g.key+"-"+(g.key==="arcade"?i+2:i+1)+".webp");});
 games.forEach(g=>{g.video=g.video||null;});
 
@@ -40,7 +39,6 @@ const gameGuides = {
  ranger:'Esplora, conversa e affronta i combattimenti. Consulta i comandi nel gioco. La revisione dei bug è in programma.',
  primal:'Scegli il Sentinel e affronta i nemici. Consulta la schermata comandi per movimento, attacchi, poteri e cooperativa.',
  primal2:'Scegli il personaggio e segui i comandi del gioco per attacchi, abilità e mosse di coppia.',
- warriors:'Tastiera, controller (anche PlayStation Classic) o touch. «Come si gioca» nel menu mostra ogni mossa in una dimostrazione; F9 per lo schermo intero. Cinema: guarda tutta la storia senza giocare.',
  fuoritempo:'Frecce o WASD per camminare, E per parlare, Invio o START per il telefono con mappa, messaggi e Repertorio. Nei concerti si suona con quattro tasti, o con i pulsanti sullo schermo da telefono.',
  stivale:'Scegli l’eroe, corri, salta e spara. Le istruzioni del gioco indicano i tasti delle azioni.',
  sim:'Scegli modalità e squadre con il mouse, imposta formazione e tattiche, poi segui la simulazione.',
